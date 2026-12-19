@@ -61,7 +61,14 @@
       resetCode: 'Reset Code',
       clearEditor: 'Clear',
       runCode: 'Run / Validate',
-      supplementaryTag: 'Supplementary Knowledge (Beyond Slide Text)'
+      supplementaryTag: 'Supplementary Knowledge (Beyond Slide Text)',
+      searchModalTitle: 'Global Search · OOP2 C#',
+      searchModalPlaceholder: 'Search lessons, C# keywords, controls, ADO.NET, layers...',
+      searchNoResults: 'No matching topics or questions found.',
+      resetModalTitle: 'Reset All Study Progress?',
+      resetModalBody: 'This will clear completed lessons, MCQ scores, bookmarks, tracing results, code drafts, and mock exam history. Your theme and language preferences will be kept.',
+      cancelBtn: 'Cancel',
+      confirmResetBtn: 'Yes, Reset Everything'
     },
     bn: {
       brandTitle: 'OOP2 C# হাব',
@@ -119,17 +126,28 @@
       resetCode: 'কোড রিসেট',
       clearEditor: 'মুছুন',
       runCode: 'রান / যাচাই করুন',
-      supplementaryTag: 'অতিরিক্ত জ্ঞান (স্লাইডের বাইরের ব্যাখ্যা)'
+      supplementaryTag: 'অতিরিক্ত জ্ঞান (স্লাইডের বাইরের ব্যাখ্যা)',
+      searchModalTitle: 'গ্লোবাল সার্চ · OOP2 C#',
+      searchModalPlaceholder: 'লেসন, C# কিওয়ার্ড, কন্ট্রোল, ADO.NET, লেয়ার খুঁজুন...',
+      searchNoResults: 'কোনো মিল পাওয়া যায়নি।',
+      resetModalTitle: 'সব স্টাডি প্রোগ্রেস রিসেট করবেন?',
+      resetModalBody: 'এটি আপনার সম্পন্ন লেসন, MCQ স্কোর, বুকমার্ক, ট্রেসিং রেজাল্ট, কোড ড্রাফট এবং মক এক্সাম হিস্ট্রি মুছে ফেলবে। আপনার থিম ও ভাষার পছন্দ অক্ষত থাকবে।',
+      cancelBtn: 'বাতিল করুন',
+      confirmResetBtn: 'হ্যাঁ, সব রিসেট করুন'
     }
   };
 
+  let memoryLang = null;
+
   function getLang() {
+    if (memoryLang === 'bn' || memoryLang === 'en') return memoryLang;
     const s = window.OOP2Progress ? window.OOP2Progress.getState() : { lang: 'en' };
     return s.lang === 'bn' ? 'bn' : 'en';
   }
 
   function setLang(lang) {
     const next = lang === 'bn' ? 'bn' : 'en';
+    memoryLang = next;
     if (window.OOP2Progress) window.OOP2Progress.setLang(next);
     document.documentElement.setAttribute('lang', next);
     updateLangButtons(next);
@@ -139,7 +157,9 @@
 
   function updateLangButtons(lang) {
     document.querySelectorAll('.lang-btn').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.lang === lang);
+      const active = btn.dataset.lang === lang;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
     });
   }
 
@@ -175,4 +195,7 @@
     applyStatic: () => applyStaticI18n(getLang()),
     updateButtons: () => updateLangButtons(getLang())
   };
+
+  // Sync html[lang] immediately on load so Bangla typography/a11y apply on refresh
+  document.documentElement.setAttribute('lang', getLang());
 })();

@@ -132,8 +132,8 @@
           <span class="search-kbd">⌘K</span>
         </button>
         <div class="lang-toggle" role="group" aria-label="Language switch">
-          <button type="button" class="lang-btn ${lang === 'en' ? 'active' : ''}" data-lang="en">EN</button>
-          <button type="button" class="lang-btn ${lang === 'bn' ? 'active' : ''}" data-lang="bn">বাংলা</button>
+          <button type="button" class="lang-btn ${lang === 'en' ? 'active' : ''}" data-lang="en" aria-pressed="${lang === 'en'}">EN</button>
+          <button type="button" class="lang-btn ${lang === 'bn' ? 'active' : ''}" data-lang="bn" aria-pressed="${lang === 'bn'}">বাংলা</button>
         </div>
         <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle theme"></button>
       </div>
@@ -157,16 +157,17 @@
 
   function injectGlobalModals() {
     if (document.getElementById('globalSearchModal')) return;
+    const t = window.OOP2Lang.t;
     const wrap = document.createElement('div');
     wrap.innerHTML = `
       <div class="modal-backdrop" id="globalSearchModal" role="dialog" aria-modal="true">
         <div class="modal-box">
           <div class="modal-header">
-            <strong>Global Search · OOP2 C#</strong>
+            <strong data-i18n="searchModalTitle">${t('searchModalTitle')}</strong>
             <button type="button" class="btn btn-ghost btn-sm" id="closeSearchModalBtn">✕</button>
           </div>
           <div class="modal-body">
-            <input type="text" id="globalSearchInput" class="text-input" style="width:100%;" placeholder="Search lessons, C# keywords, controls, ADO.NET, layers..." />
+            <input type="text" id="globalSearchInput" class="text-input" style="width:100%;" data-i18n-placeholder="searchModalPlaceholder" placeholder="${t('searchModalPlaceholder')}" />
             <div class="search-results-list" id="globalSearchResults"></div>
           </div>
         </div>
@@ -175,17 +176,17 @@
       <div class="modal-backdrop" id="resetConfirmModal" role="dialog" aria-modal="true">
         <div class="modal-box" style="max-width:440px;">
           <div class="modal-header">
-            <strong>Reset All Study Progress?</strong>
+            <strong data-i18n="resetModalTitle">${t('resetModalTitle')}</strong>
             <button type="button" class="btn btn-ghost btn-sm" id="closeResetModalBtn">✕</button>
           </div>
           <div class="modal-body">
-            <p style="color:var(--text-secondary);font-size:0.92rem;">
-              This will clear completed lessons, MCQ scores, bookmarks, tracing results, code drafts, and mock exam history. Your theme and language preferences will be kept.
+            <p data-i18n="resetModalBody" style="color:var(--text-secondary);font-size:0.92rem;">
+              ${t('resetModalBody')}
             </p>
           </div>
           <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" id="cancelResetBtn">Cancel</button>
-            <button type="button" class="btn btn-danger" id="confirmResetBtn">Yes, Reset Everything</button>
+            <button type="button" class="btn btn-secondary" id="cancelResetBtn" data-i18n="cancelBtn">${t('cancelBtn')}</button>
+            <button type="button" class="btn btn-danger" id="confirmResetBtn" data-i18n="confirmResetBtn">${t('confirmResetBtn')}</button>
           </div>
         </div>
       </div>
@@ -313,7 +314,7 @@
 
     const slice = results.slice(0, 14);
     if (!slice.length) {
-      container.innerHTML = '<div class="empty-state" style="padding:20px;">No matching topics or questions found.</div>';
+      container.innerHTML = `<div class="empty-state" style="padding:20px;">${window.OOP2Lang.t('searchNoResults')}</div>`;
       return;
     }
 

@@ -17,6 +17,7 @@
   let remainingSec = 0;
   let startedSec = 0;
   let timerHandle = null;
+  let lastResultObj = null;
 
   function shuffle(arr) {
     const a = arr.slice();
@@ -540,7 +541,10 @@
     if (phase === 'setup') renderSetup(root);
     else if (phase === 'running') renderRunning(root);
     else if (phase === 'review-code') renderCodeRubric(root);
-    else renderResults(root, resultObj);
+    else {
+      if (resultObj) lastResultObj = resultObj;
+      renderResults(root, lastResultObj);
+    }
   }
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -568,6 +572,6 @@
     });
 
     render();
-    window.addEventListener('oop2:lang-changed', () => { if (phase !== 'results') render(); });
+    window.addEventListener('oop2:lang-changed', () => render());
   });
 })();
