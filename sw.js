@@ -4,7 +4,7 @@
    while keeping the full platform usable offline.
    ============================================================ */
 
-const CACHE_NAME = 'oop2-csharp-hub-v1';
+const CACHE_NAME = 'oop2-csharp-hub-v2';
 const CORE_ASSETS = [
   '/',
   '/index.html',
