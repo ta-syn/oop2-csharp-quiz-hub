@@ -79,9 +79,16 @@
 /* Split Lab Layout (Code Writing, Output Tracing, Error Tracing) */
 .lab-layout {
   display: grid;
-  grid-template-columns: 270px 1fr;
+  grid-template-columns: 270px minmax(0, 1fr);
   gap: 22px;
   align-items: start;
+  width: 100%;
+  max-width: 100%;
+}
+
+.lab-layout > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .exercise-sidebar {
@@ -140,6 +147,9 @@
   border-radius: var(--radius-md);
   overflow: hidden;
   color: #e2e8f0;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .ide-toolbar {
@@ -200,7 +210,7 @@
 
 .ide-console-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   border-top: 1px solid rgba(148, 163, 184, 0.14);
 }
 
@@ -249,10 +259,11 @@
 /* Error Tracing Clickable Code Lines */
 .clickable-code-line {
   display: flex;
-  gap: 14px;
+  gap: 12px;
   padding: 4px 8px;
   border-radius: 5px;
   cursor: pointer;
+  min-width: max-content;
   transition: background var(--transition-fast);
   border: 1px solid transparent;
 }
@@ -307,9 +318,16 @@
 
 .exam-layout {
   display: grid;
-  grid-template-columns: 1fr 270px;
+  grid-template-columns: minmax(0, 1fr) 270px;
   gap: 20px;
   align-items: start;
+  width: 100%;
+  max-width: 100%;
+}
+
+.exam-layout > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .palette-grid {
@@ -369,30 +387,49 @@
 
 .revision-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
 
 .reminders-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   margin-bottom: 24px;
 }
 
 @media (max-width: 980px) {
   .lab-layout, .exam-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .exercise-sidebar {
     position: static;
     max-height: 240px;
   }
   .ide-console-grid, .revision-grid, .reminders-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .ide-console-pane:first-child {
     border-right: none;
     border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  }
+}
+
+@media (max-width: 640px) {
+  .flashcard-stage {
+    padding: 24px 18px;
+    min-height: 240px;
+  }
+  .output-console {
+    font-size: 0.78rem;
+    overflow-x: auto;
+    max-width: 100%;
+  }
+  .ide-textarea {
+    font-size: 0.8rem;
+  }
+  .mcq-option-btn {
+    padding: 12px 12px;
+    font-size: 0.9rem;
   }
 }

@@ -9,6 +9,8 @@
   border-radius: var(--radius-lg);
   padding: 22px;
   box-shadow: var(--shadow-sm);
+  min-width: 0;
+  max-width: 100%;
   transition:
     background-color var(--transition-base),
     border-color var(--transition-base),
@@ -207,12 +209,17 @@
   overflow: hidden;
   margin: 14px 0;
   color: #e2e8f0;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .code-window-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   padding: 9px 14px;
   background: var(--bg-code-header);
   border-bottom: 1px solid rgba(148, 163, 184, 0.12);
@@ -262,19 +269,22 @@
 
 .code-pre {
   margin: 0;
-  padding: 16px;
+  padding: 14px 12px;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
   font-family: var(--font-mono);
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   line-height: 1.65;
   tab-size: 4;
 }
 
 .code-line {
   display: flex;
-  gap: 14px;
+  gap: 12px;
   padding: 1px 4px;
   border-radius: 4px;
+  min-width: max-content;
 }
 
 .code-line-num {
@@ -339,6 +349,7 @@ code.inline-code {
   align-items: center;
   gap: 10px;
   margin-bottom: 20px;
+  max-width: 100%;
 }
 
 .select-input, .text-input {
@@ -349,7 +360,32 @@ code.inline-code {
   font-size: 0.88rem;
   color: var(--text-primary);
   outline: none;
+  max-width: 100%;
   transition: border-color var(--transition-fast);
+}
+
+.select-input {
+  padding-right: 28px;
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 16px 14px;
+  }
+  .card-header {
+    flex-wrap: wrap;
+  }
+  .filter-bar .select-input {
+    flex: 1 1 140px;
+    min-width: 0;
+  }
+  .code-pre {
+    font-size: 0.78rem;
+  }
+  .code-lang-label {
+    font-size: 0.7rem;
+    word-break: break-all;
+  }
 }
 
 .select-input:focus, .text-input:focus {
