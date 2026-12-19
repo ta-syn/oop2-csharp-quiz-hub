@@ -44,7 +44,7 @@
     sidebar.innerHTML = `
       <div class="sidebar-brand">
         <a href="${route('index.html')}" style="display:flex;align-items:center;gap:12px;">
-          <div class="brand-logo">C#</div>
+          <img class="brand-logo" src="${route('assets/logo.png')}" alt="OOP2 C# Hub Logo" width="38" height="38" />
           <div class="brand-text">
             <span class="brand-title" data-i18n="brandTitle">${t('brandTitle')}</span>
             <span class="brand-sub" data-i18n="brandSub">${t('brandSub')}</span>
