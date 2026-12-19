@@ -169,6 +169,11 @@ button {
   background: none;
 }
 
+:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
 /* App Shell */
 .app-shell {
   display: flex;
@@ -281,12 +286,24 @@ button {
 .nav-link:hover {
   background: var(--bg-surface-2);
   color: var(--text-primary);
+  transform: translateX(2px);
 }
 
 .nav-link.active {
   background: var(--accent-blue-soft);
   color: var(--accent-blue);
   font-weight: 600;
+}
+
+.nav-link.active::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--gradient-brand);
 }
 
 .nav-link.active svg {

@@ -132,8 +132,12 @@
 
 .bilingual-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
+}
+
+.bilingual-grid > * {
+  min-width: 0;
 }
 
 .lang-box {
@@ -141,6 +145,11 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 16px 18px;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-base);
+}
+
+.lang-box:hover {
+  border-color: var(--border-default);
 }
 
 .lang-box-label {
@@ -179,7 +188,7 @@
 
 .walkthrough-row {
   display: grid;
-  grid-template-columns: minmax(150px, 1.1fr) 1.5fr;
+  grid-template-columns: minmax(150px, 1.1fr) minmax(0, 1.5fr);
   gap: 14px;
   padding: 10px 14px;
   border-radius: var(--radius-sm);
@@ -187,6 +196,12 @@
   border: 1px solid var(--border-subtle);
   font-size: 0.86rem;
   align-items: start;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.walkthrough-row:hover {
+  border-color: var(--border-default);
+  background: var(--bg-surface-3);
 }
 
 .walkthrough-code {
@@ -205,14 +220,20 @@
   border-radius: var(--radius-sm);
   border: 1px solid rgba(16, 185, 129, 0.28);
   white-space: pre-wrap;
+  overflow-x: auto;
+  max-width: 100%;
   margin: 10px 0;
 }
 
 /* Exam Prep Grid */
 .exam-notes-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
+}
+
+.exam-notes-grid > * {
+  min-width: 0;
 }
 
 .exam-note-box {
@@ -247,8 +268,10 @@
   transition: all var(--transition-fast);
 }
 
-.kc-option:hover {
+.kc-option:hover:not(:disabled) {
   border-color: var(--accent-blue);
+  background: var(--bg-surface-3);
+  transform: translateX(2px);
 }
 
 .kc-option.correct {
@@ -281,5 +304,20 @@
   }
   .bilingual-grid, .exam-notes-grid, .walkthrough-row {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .lesson-header-card {
+    padding: 20px 16px;
+  }
+  .lesson-section {
+    padding: 18px 16px;
+  }
+  .lang-box, .exam-note-box {
+    padding: 14px;
+  }
+  .lesson-footer-nav .btn {
+    flex: 1 1 140px;
   }
 }

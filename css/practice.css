@@ -27,6 +27,7 @@
 .mcq-option-btn:hover:not(:disabled) {
   border-color: var(--accent-blue);
   background: var(--bg-surface-3);
+  transform: translateX(3px);
 }
 
 .mcq-option-btn.selected {
@@ -119,6 +120,8 @@
 
 .exercise-item-btn:hover {
   background: var(--bg-surface-2);
+  border-color: var(--border-default);
+  transform: translateX(2px);
 }
 
 .exercise-item-btn.active {
@@ -345,6 +348,12 @@
   background: var(--bg-surface-2);
   border: 1px solid var(--border-default);
   color: var(--text-secondary);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.palette-btn:hover {
+  border-color: var(--accent-blue);
+  transform: scale(1.06);
 }
 
 .palette-btn.current {
@@ -378,17 +387,28 @@
   align-items: center;
   text-align: center;
   cursor: pointer;
-  transition: transform var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
 }
 
 .flashcard-stage:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  border-color: var(--border-accent);
+  box-shadow: var(--shadow-md);
+}
+
+.flashcard-stage:active {
+  transform: translateY(-1px) scale(0.992);
 }
 
 .revision-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
+}
+
+.revision-grid > *, .reminders-grid > * {
+  min-width: 0;
 }
 
 .reminders-grid {
