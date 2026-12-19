@@ -273,12 +273,26 @@
         ta.value = ta.value.substring(0, start) + '    ' + ta.value.substring(end);
         ta.selectionStart = ta.selectionEnd = start + 4;
         updateGutter();
+        window.OOP2Progress.saveCodeDraft(ex.id, ta.value);
       }
     });
 
     document.getElementById('cwCopyBtn').addEventListener('click', () => {
-      if (navigator.clipboard) navigator.clipboard.writeText(ta.value);
-      window.OOP2Nav.showToast('Code copied to clipboard!', 'success');
+      const done = () => window.OOP2Nav.showToast('Code copied to clipboard!', 'success');
+      const fallback = () => {
+        ta.select();
+        try {
+          if (document.execCommand('copy')) done();
+          else window.OOP2Nav.showToast('Could not copy automatically. Please copy manually.', 'error');
+        } catch (e) {
+          window.OOP2Nav.showToast('Could not copy automatically. Please copy manually.', 'error');
+        }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ta.value).then(done).catch(fallback);
+      } else {
+        fallback();
+      }
     });
     document.getElementById('cwResetBtn').addEventListener('click', () => {
       ta.value = ex.starterCode;
@@ -327,6 +341,8 @@
     const m = document.getElementById('judge0Modal');
     if (m) {
       document.getElementById('closeJudge0Btn').addEventListener('click', () => m.classList.remove('open'));
+      m.addEventListener('click', (e) => { if (e.target === m) m.classList.remove('open'); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') m.classList.remove('open'); });
       document.getElementById('saveJudge0Btn').addEventListener('click', () => {
         window.OOP2Progress.saveJudge0Config(
           document.getElementById('judge0EndpointInput').value,

@@ -78,7 +78,7 @@
         </div>
 
         <h2 style="font-size:1.15rem;margin-bottom:12px;">High-Yield Exam Reminders</h2>
-        <div class="analytics-grid" style="grid-template-columns:repeat(3,1fr);">
+        <div class="reminders-grid">
           <div class="card">
             <div class="card-header"><div class="card-title">MCQ Reminders</div><span class="badge badge-violet">MCQ</span></div>
             <ul class="styled-list">
@@ -160,7 +160,7 @@
     document.addEventListener('keydown', (e) => {
       if (activeTab !== 'flashcards') return;
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-      if (e.code === 'Space') { e.preventDefault(); flipped = !flipped; renderContent(); }
+      if (e.code === 'Space' || (e.key === 'Enter' && e.target.id === 'flashcardStage')) { e.preventDefault(); flipped = !flipped; renderContent(); }
       else if (e.key === 'ArrowRight' && cardIdx < cards.length - 1) { cardIdx++; flipped = false; renderContent(); }
       else if (e.key === 'ArrowLeft' && cardIdx > 0) { cardIdx--; flipped = false; renderContent(); }
     });

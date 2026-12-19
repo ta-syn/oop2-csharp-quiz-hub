@@ -11,6 +11,7 @@
   let showHint = false;
   let revealed = false;
   let lastEval = null; // { ok, userOut }
+  let draftOut = '';
 
   function getFiltered() {
     return (window.OUTPUT_TRACING_DATA || []).filter((ex) => {
@@ -65,6 +66,7 @@
         showHint = false;
         revealed = false;
         lastEval = null;
+        draftOut = '';
         renderSidebar();
         renderWorkspace();
       });
@@ -99,7 +101,7 @@
           ${lastEval.ok ? '✓ Exact Output Matched!' : '✕ Output Mismatch — Check capitalization, spacing, and newlines'}
         </div>
         ${!lastEval.ok ? `
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:12px;margin-top:8px;">
             <div>
               <div style="font-size:0.76rem;color:var(--text-muted);margin-bottom:4px;">Your Predicted Output</div>
               <div class="output-console" style="color:#fb7185;">${window.OOP2Code.escapeHtml(lastEval.userOut || '(empty)')}</div>
@@ -205,10 +207,12 @@
     `;
 
     const inp = document.getElementById('otAnswerInput');
-    if (lastEval) inp.value = lastEval.userOut;
+    inp.value = lastEval ? lastEval.userOut : draftOut;
+    inp.addEventListener('input', () => { draftOut = inp.value; });
 
     document.getElementById('otCheckBtn').addEventListener('click', () => {
       const userOut = inp.value;
+      draftOut = userOut;
       const ok = normalizeOutput(userOut) === normalizeOutput(ex.expectedOutput);
       lastEval = { ok, userOut };
       if (ok) revealed = true;
@@ -230,6 +234,7 @@
 
     document.getElementById('otRetryBtn').addEventListener('click', () => {
       lastEval = null;
+      draftOut = '';
       revealed = false;
       showHint = false;
       renderWorkspace();

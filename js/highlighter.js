@@ -161,6 +161,21 @@
     `;
   }
 
+  function fallbackCopy(text) {
+    const tmp = document.createElement('textarea');
+    tmp.value = text;
+    tmp.setAttribute('readonly', '');
+    tmp.style.position = 'fixed';
+    tmp.style.opacity = '0';
+    tmp.style.pointerEvents = 'none';
+    document.body.appendChild(tmp);
+    tmp.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    tmp.remove();
+    return ok;
+  }
+
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('.code-copy-btn');
     if (!btn) return;
@@ -168,12 +183,19 @@
     const ta = document.getElementById(targetId);
     if (!ta) return;
     const text = ta.value;
+    const showCopied = () => {
+      btn.textContent = window.OOP2Lang ? window.OOP2Lang.t('copied') : 'Copied!';
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(() => {
+        btn.textContent = window.OOP2Lang ? window.OOP2Lang.t('copyCode') : 'Copy Code';
+      }, 1400);
+    };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => {
-        const orig = btn.textContent;
-        btn.textContent = window.OOP2Lang ? window.OOP2Lang.t('copied') : 'Copied!';
-        setTimeout(() => { btn.textContent = orig; }, 1400);
+      navigator.clipboard.writeText(text).then(showCopied).catch(() => {
+        if (fallbackCopy(text)) showCopied();
       });
+    } else if (fallbackCopy(text)) {
+      showCopied();
     }
   });
 

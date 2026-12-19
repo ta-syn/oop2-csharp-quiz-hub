@@ -12,6 +12,7 @@
   let submitted = false;
   let showHint = false;
   let revealed = false;
+  let noteText = '';
 
   function getFiltered() {
     return (window.ERROR_TRACING_DATA || []).filter((ex) => {
@@ -58,6 +59,7 @@
         submitted = false;
         showHint = false;
         revealed = false;
+        noteText = '';
         renderSidebar();
         renderWorkspace();
       });
@@ -201,6 +203,12 @@
 
     applyLineHighlights(ex);
 
+    const noteInp = document.getElementById('etNoteInput');
+    if (noteInp) {
+      noteInp.value = noteText;
+      noteInp.addEventListener('input', () => { noteText = noteInp.value; });
+    }
+
     ws.querySelectorAll('#etCodeBox .clickable-code-line').forEach((row) => {
       row.addEventListener('click', () => {
         if (submitted) return;
@@ -234,6 +242,7 @@
       submitted = false;
       revealed = false;
       showHint = false;
+      noteText = '';
       renderWorkspace();
     });
   }
