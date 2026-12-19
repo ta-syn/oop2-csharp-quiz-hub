@@ -347,7 +347,45 @@
     if (mb) mb.setAttribute('aria-expanded', 'false');
   }
 
+  function injectPreloader() {
+    if (document.getElementById('appPreloader')) return;
+    const pre = document.createElement('div');
+    pre.id = 'appPreloader';
+    pre.className = 'app-preloader';
+    pre.setAttribute('aria-label', 'Loading OOP2 C# Hub');
+    pre.innerHTML = `
+      <div class="preloader-logo-wrap">
+        <div class="preloader-ring"></div>
+        <img class="preloader-logo" src="${route('assets/logo.png')}" alt="OOP2 C# Hub" width="64" height="64" />
+      </div>
+      <div class="preloader-title">OOP2 C# Hub</div>
+      <div class="preloader-sub">Preparing your study workspace...</div>
+      <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
+    `;
+    document.body.prepend(pre);
+
+    const dismiss = () => {
+      if (!pre.parentNode) return;
+      pre.classList.add('hide');
+      setTimeout(() => pre.remove(), 460);
+    };
+
+    const start = Date.now();
+    const onReady = () => {
+      const wait = Math.max(0, 420 - (Date.now() - start));
+      setTimeout(dismiss, wait);
+    };
+
+    if (document.readyState === 'complete') {
+      onReady();
+    } else {
+      window.addEventListener('load', onReady, { once: true });
+      setTimeout(dismiss, 1400);
+    }
+  }
+
   function initShell(pageTitleKey, subtitleText) {
+    injectPreloader();
     injectGlobalModals();
     renderSidebar();
     renderTopbar(pageTitleKey, subtitleText);

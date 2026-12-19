@@ -8,7 +8,7 @@
     document.documentElement.setAttribute('data-theme', t);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', t === 'dark' ? '#0b1120' : '#f8fafc');
+      metaTheme.setAttribute('content', t === 'dark' ? '#070b14' : '#f5f7fc');
     }
     const btn = document.getElementById('themeToggleBtn');
     if (btn) {
