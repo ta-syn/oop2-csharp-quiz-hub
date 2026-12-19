@@ -4,6 +4,7 @@
    ============================================================ */
 
 :root {
+  color-scheme: dark;
   /* Dark Mode (Default — Deep Obsidian Navy) */
   --bg-body: #070b14;
   --bg-surface: #0d1424;
@@ -78,6 +79,7 @@
 }
 
 [data-theme="light"] {
+  color-scheme: light;
   --bg-body: #f5f7fc;
   --bg-surface: #ffffff;
   --bg-surface-2: #f8fafd;
