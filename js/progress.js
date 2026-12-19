@@ -214,6 +214,38 @@
       saveState(s);
     },
 
+    exportState() {
+      const s = loadState();
+      // Never include personal Judge0 API credentials in exported backups
+      const safe = { ...s, judge0: { endpoint: '', apiKey: '' } };
+      return JSON.stringify(safe, null, 2);
+    },
+
+    importState(rawJson) {
+      const parsed = JSON.parse(rawJson);
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        throw new Error('Invalid backup format');
+      }
+      const cur = loadState();
+      const merged = {
+        ...clone(DEFAULT_STATE),
+        theme: parsed.theme === 'light' ? 'light' : (parsed.theme === 'dark' ? 'dark' : cur.theme),
+        lang: parsed.lang === 'bn' ? 'bn' : (parsed.lang === 'en' ? 'en' : cur.lang),
+        lastLessonId: typeof parsed.lastLessonId === 'string' ? parsed.lastLessonId : cur.lastLessonId,
+        completedLessons: Array.isArray(parsed.completedLessons) ? parsed.completedLessons.filter((x) => typeof x === 'string') : [],
+        knowledgeChecks: parsed.knowledgeChecks && typeof parsed.knowledgeChecks === 'object' ? parsed.knowledgeChecks : {},
+        mcq: { ...clone(DEFAULT_STATE.mcq), ...(parsed.mcq && typeof parsed.mcq === 'object' ? parsed.mcq : {}) },
+        codeWriting: { ...clone(DEFAULT_STATE.codeWriting), ...(parsed.codeWriting && typeof parsed.codeWriting === 'object' ? parsed.codeWriting : {}) },
+        outputTracing: { ...clone(DEFAULT_STATE.outputTracing), ...(parsed.outputTracing && typeof parsed.outputTracing === 'object' ? parsed.outputTracing : {}) },
+        errorTracing: { ...clone(DEFAULT_STATE.errorTracing), ...(parsed.errorTracing && typeof parsed.errorTracing === 'object' ? parsed.errorTracing : {}) },
+        mockExams: Array.isArray(parsed.mockExams) ? parsed.mockExams.slice(0, 15) : [],
+        activity: Array.isArray(parsed.activity) ? parsed.activity.slice(0, 25) : [],
+        judge0: cur.judge0
+      };
+      saveState(merged);
+      return merged;
+    },
+
     resetAll() {
       const cur = loadState();
       const fresh = clone(DEFAULT_STATE);

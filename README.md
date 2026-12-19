@@ -6,7 +6,9 @@
 
 **A premium, bilingual (English + বাংলা) interactive study & exam preparation platform for Object Oriented Programming 2 (C#), grounded 100% in all 4 official lecture decks (103 slides).**
 
-`Pure HTML5` · `CSS3` · `Vanilla JavaScript` · `Zero Frameworks` · `Dark & Light Themes` · `EN / বাংলা` · `Vercel Ready`
+`Pure HTML5` · `CSS3` · `Vanilla JavaScript` · `Zero Frameworks` · `Offline PWA` · `Progress Backup` · `Dark & Light Themes` · `EN / বাংলা` · `Vercel Live`
+
+**[Live Site](https://oop2-csharp-quiz-hub.vercel.app)** · **[GitHub Repository](https://github.com/ta-syn/oop2-csharp-quiz-hub)**
 
 </div>
 

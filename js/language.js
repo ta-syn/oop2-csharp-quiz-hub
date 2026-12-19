@@ -68,7 +68,12 @@
       resetModalTitle: 'Reset All Study Progress?',
       resetModalBody: 'This will clear completed lessons, MCQ scores, bookmarks, tracing results, code drafts, and mock exam history. Your theme and language preferences will be kept.',
       cancelBtn: 'Cancel',
-      confirmResetBtn: 'Yes, Reset Everything'
+      confirmResetBtn: 'Yes, Reset Everything',
+      exportProgress: 'Export',
+      importProgress: 'Import',
+      backupExported: 'Progress backup downloaded!',
+      backupImported: 'Progress imported successfully!',
+      backupFailed: 'Invalid backup JSON file.'
     },
     bn: {
       brandTitle: 'OOP2 C# হাব',
@@ -133,7 +138,12 @@
       resetModalTitle: 'সব স্টাডি প্রোগ্রেস রিসেট করবেন?',
       resetModalBody: 'এটি আপনার সম্পন্ন লেসন, MCQ স্কোর, বুকমার্ক, ট্রেসিং রেজাল্ট, কোড ড্রাফট এবং মক এক্সাম হিস্ট্রি মুছে ফেলবে। আপনার থিম ও ভাষার পছন্দ অক্ষত থাকবে।',
       cancelBtn: 'বাতিল করুন',
-      confirmResetBtn: 'হ্যাঁ, সব রিসেট করুন'
+      confirmResetBtn: 'হ্যাঁ, সব রিসেট করুন',
+      exportProgress: 'এক্সপোর্ট',
+      importProgress: 'ইমপোর্ট',
+      backupExported: 'প্রোগ্রেস ব্যাকআপ ডাউনলোড হয়েছে!',
+      backupImported: 'প্রোগ্রেস সফলভাবে ইমপোর্ট হয়েছে!',
+      backupFailed: 'সঠিক ব্যাকআপ JSON ফাইল নয়।'
     }
   };
 

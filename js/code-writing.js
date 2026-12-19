@@ -343,7 +343,9 @@
       document.getElementById('closeJudge0Btn').addEventListener('click', () => m.classList.remove('open'));
       m.addEventListener('click', (e) => { if (e.target === m) m.classList.remove('open'); });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') m.classList.remove('open'); });
-      document.getElementById('saveJudge0Btn').addEventListener('click', () => {
+      const form = document.getElementById('judge0Form');
+      const saveHandler = (e) => {
+        if (e) e.preventDefault();
         window.OOP2Progress.saveJudge0Config(
           document.getElementById('judge0EndpointInput').value,
           document.getElementById('judge0KeyInput').value
@@ -351,7 +353,9 @@
         m.classList.remove('open');
         window.OOP2Nav.showToast('Compiler settings saved in localStorage.', 'success');
         renderWorkspace();
-      });
+      };
+      if (form) form.addEventListener('submit', saveHandler);
+      else document.getElementById('saveJudge0Btn').addEventListener('click', saveHandler);
     }
 
     renderSidebarList();

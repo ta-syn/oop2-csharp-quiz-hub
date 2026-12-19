@@ -13,16 +13,16 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Check all JavaScript files syntax
         run: |
-          for f in data/*.js js/*.js; do
+          for f in sw.js data/*.js js/*.js; do
             echo "Checking $f"
             node --check "$f"
           done

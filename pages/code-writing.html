@@ -81,22 +81,24 @@
         <strong>C# Compiler Settings (Optional Judge0 CE)</strong>
         <button type="button" class="btn btn-ghost btn-sm" id="closeJudge0Btn">✕</button>
       </div>
-      <div class="modal-body" style="display:flex;flex-direction:column;gap:12px;">
-        <p style="font-size:0.86rem;color:var(--text-secondary);">
-          By default, this lab runs in <strong>Honest Manual Validation Mode</strong> (static construct &amp; brace check + verified solution walkthrough) without pretending JavaScript compiles C#. If you have a Judge0 CE RapidAPI endpoint and key, enter them below to execute real C# (.NET/Mono, language_id 51). Credentials stay only in your browser's localStorage.
-        </p>
-        <div>
-          <label for="judge0EndpointInput" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px;">Judge0 CE Base URL</label>
-          <input type="text" id="judge0EndpointInput" class="text-input" style="width:100%;" placeholder="Leave blank for Manual Validation Mode" />
+      <form id="judge0Form" autocomplete="off">
+        <div class="modal-body" style="display:flex;flex-direction:column;gap:12px;">
+          <p style="font-size:0.86rem;color:var(--text-secondary);">
+            By default, this lab runs in <strong>Honest Manual Validation Mode</strong> (static construct &amp; brace check + verified solution walkthrough) without pretending JavaScript compiles C#. If you have a Judge0 CE RapidAPI endpoint and key, enter them below to execute real C# (.NET/Mono, language_id 51). Credentials stay only in your browser's localStorage.
+          </p>
+          <div>
+            <label for="judge0EndpointInput" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px;">Judge0 CE Base URL</label>
+            <input type="text" id="judge0EndpointInput" class="text-input" style="width:100%;" autocomplete="off" placeholder="Leave blank for Manual Validation Mode" />
+          </div>
+          <div>
+            <label for="judge0KeyInput" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px;">API Key (X-RapidAPI-Key)</label>
+            <input type="password" id="judge0KeyInput" class="text-input" style="width:100%;" autocomplete="new-password" placeholder="Your personal API key (optional)" />
+          </div>
         </div>
-        <div>
-          <label for="judge0KeyInput" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px;">API Key (X-RapidAPI-Key)</label>
-          <input type="password" id="judge0KeyInput" class="text-input" style="width:100%;" placeholder="Your personal API key (optional)" />
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary" id="saveJudge0Btn">Save Settings</button>
         </div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-primary" id="saveJudge0Btn">Save Settings</button>
-      </div>
+      </form>
     </div>
   </div>
 

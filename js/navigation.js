@@ -97,11 +97,59 @@
             <div class="progress-fill" id="sidebarOverallBar" style="width:${sum.overallPct}%"></div>
           </div>
         </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+          <button type="button" class="btn btn-secondary btn-sm" id="exportProgressBtn" title="Export progress backup JSON">
+            <span data-i18n="exportProgress">${t('exportProgress')}</span>
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="importProgressBtn" title="Import progress backup JSON">
+            <span data-i18n="importProgress">${t('importProgress')}</span>
+          </button>
+        </div>
+        <input type="file" id="importProgressFile" accept="application/json,.json" style="display:none;" />
         <button type="button" class="btn btn-danger btn-sm" id="openResetModalBtn" style="width:100%;">
           <span data-i18n="resetProgress">${t('resetProgress')}</span>
         </button>
       </div>
     `;
+
+    const exportBtn = document.getElementById('exportProgressBtn');
+    if (exportBtn) {
+      exportBtn.addEventListener('click', () => {
+        const json = window.OOP2Progress.exportState();
+        const blob = new Blob([json], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `oop2-progress-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(window.OOP2Lang.t('backupExported'), 'success');
+      });
+    }
+
+    const importBtn = document.getElementById('importProgressBtn');
+    const importFile = document.getElementById('importProgressFile');
+    if (importBtn && importFile) {
+      importBtn.addEventListener('click', () => importFile.click());
+      importFile.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            window.OOP2Progress.importState(String(reader.result || ''));
+            showToast(window.OOP2Lang.t('backupImported'), 'success');
+            setTimeout(() => window.location.reload(), 450);
+          } catch (err) {
+            showToast(window.OOP2Lang.t('backupFailed'), 'error');
+          }
+        };
+        reader.readAsText(file);
+        importFile.value = '';
+      });
+    }
 
     const resetBtn = document.getElementById('openResetModalBtn');
     if (resetBtn) {
@@ -413,12 +461,22 @@
     });
   }
 
+  function registerServiceWorker() {
+    if (!('serviceWorker' in navigator)) return;
+    const isSecure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    if (!isSecure) return;
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register(route('sw.js')).catch(() => {});
+    }, { once: true });
+  }
+
   function initShell(pageTitleKey, subtitleText) {
     injectPreloader();
     injectGlobalModals();
     renderSidebar();
     renderTopbar(pageTitleKey, subtitleText);
     setupSmoothPageLinks();
+    registerServiceWorker();
 
     const overlay = document.getElementById('sidebarOverlay');
     if (overlay) {
