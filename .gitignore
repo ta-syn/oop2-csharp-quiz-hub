@@ -17,3 +17,4 @@ node_modules/
 
 # Optional: keep large lecture PPTX binaries out of GitHub if not needed
 *.pptx
+.vercel
