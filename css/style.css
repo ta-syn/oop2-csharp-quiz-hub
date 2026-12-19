@@ -543,6 +543,10 @@ button {
   background: var(--border-strong);
 }
 
+@view-transition {
+  navigation: auto;
+}
+
 /* Smooth Page Entrance Animation */
 @keyframes pageFadeUp {
   from {
@@ -556,7 +560,13 @@ button {
 }
 
 .page-content > * {
-  animation: pageFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: pageFadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body.page-leaving .main-wrapper {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 160ms ease, transform 160ms ease;
 }
 
 /* Branded Loading Screen (Preloader) */

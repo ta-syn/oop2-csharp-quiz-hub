@@ -126,22 +126,33 @@
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  padding: 18px 20px;
+  padding: 20px 22px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-width: 0;
+  overflow-wrap: break-word;
+  transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base), background-color var(--transition-base);
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-accent);
+  box-shadow: var(--shadow-md);
 }
 
 .stat-card-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
 }
 
 .stat-label {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--text-secondary);
+  line-height: 1.35;
 }
 
 .stat-icon {
@@ -166,8 +177,9 @@
 }
 
 .stat-foot {
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
+  line-height: 1.45;
 }
 
 /* Section Headers */
@@ -197,11 +209,13 @@
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  padding: 22px;
+  padding: 24px 22px;
   display: flex;
   flex-direction: column;
   gap: 14px;
-  transition: all var(--transition-base);
+  min-width: 0;
+  overflow-wrap: break-word;
+  transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base), background-color var(--transition-base);
   position: relative;
   overflow: hidden;
 }
@@ -217,9 +231,13 @@
 }
 
 .practice-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+  border-color: var(--border-accent);
+  box-shadow: var(--shadow-md), 0 0 0 1px rgba(59, 130, 246, 0.08);
+}
+
+.practice-card:active {
+  transform: translateY(-1px) scale(0.992);
 }
 
 .practice-card-icon {
@@ -229,15 +247,22 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: transform var(--transition-base);
+}
+
+.practice-card:hover .practice-card-icon {
+  transform: scale(1.08);
 }
 
 .practice-card h3 {
-  font-size: 1.04rem;
+  font-size: 1.06rem;
   font-weight: 700;
+  line-height: 1.35;
 }
 
 .practice-card p {
-  font-size: 0.84rem;
+  font-size: 0.87rem;
+  line-height: 1.58;
   color: var(--text-secondary);
   flex: 1;
 }
@@ -351,7 +376,7 @@
   font-size: 0.85rem;
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1260px) {
   .practice-cards-grid, .analytics-grid {
     grid-template-columns: repeat(2, 1fr);
   }

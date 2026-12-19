@@ -371,8 +371,15 @@
     };
 
     const start = Date.now();
+    let isRepeat = false;
+    try {
+      isRepeat = sessionStorage.getItem('oop2_seen_loader') === '1';
+      sessionStorage.setItem('oop2_seen_loader', '1');
+    } catch (e) { /* ignore storage restrictions */ }
+
+    const minShowMs = isRepeat ? 140 : 420;
     const onReady = () => {
-      const wait = Math.max(0, 420 - (Date.now() - start));
+      const wait = Math.max(0, minShowMs - (Date.now() - start));
       setTimeout(dismiss, wait);
     };
 
@@ -384,11 +391,33 @@
     }
   }
 
+  function setupSmoothPageLinks() {
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href]');
+      if (!link) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      if (link.target === '_blank' || link.hasAttribute('download')) return;
+      const href = link.getAttribute('href');
+      if (!href || href.startsWith('#') || href.startsWith('http://') || href.startsWith('https://') || href.startsWith('mailto:')) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      e.preventDefault();
+      document.body.classList.add('page-leaving');
+      setTimeout(() => {
+        window.location.href = link.href;
+      }, 150);
+    });
+    window.addEventListener('pageshow', () => {
+      document.body.classList.remove('page-leaving');
+    });
+  }
+
   function initShell(pageTitleKey, subtitleText) {
     injectPreloader();
     injectGlobalModals();
     renderSidebar();
     renderTopbar(pageTitleKey, subtitleText);
+    setupSmoothPageLinks();
 
     const overlay = document.getElementById('sidebarOverlay');
     if (overlay) {

@@ -90,8 +90,8 @@
             <div class="activity-item">
               <span class="activity-dot" style="background:${color};"></span>
               <div style="min-width:0;">
-                <div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${window.OOP2Code.escapeHtml(a.title)}</div>
-                <div style="font-size:0.75rem;color:var(--text-muted);">${window.OOP2Code.escapeHtml(a.detail)}</div>
+                <div style="font-weight:600;line-height:1.4;overflow-wrap:break-word;">${window.OOP2Code.escapeHtml(a.title)}</div>
+                <div style="font-size:0.78rem;color:var(--text-muted);line-height:1.4;">${window.OOP2Code.escapeHtml(a.detail)}</div>
               </div>
               <span class="activity-time">${formatTimeAgo(a.timestamp)}</span>
             </div>
