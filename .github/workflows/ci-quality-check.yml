@@ -1,0 +1,71 @@
+name: OOP2 C# Platform CI — Syntax, Links & Vercel Config Check
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  validate:
+    name: Validate HTML, JS, SEO & Vercel Config
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check all JavaScript files syntax
+        run: |
+          for f in data/*.js js/*.js; do
+            echo "Checking $f"
+            node --check "$f"
+          done
+
+      - name: Validate JSON configs (vercel.json & site.webmanifest)
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('vercel.json', 'utf8')); console.log('vercel.json OK');"
+          node -e "JSON.parse(require('fs').readFileSync('site.webmanifest', 'utf8')); console.log('site.webmanifest OK');"
+
+      - name: Verify HTML asset links, favicons & SEO files
+        run: |
+          python3 - << 'EOF'
+          import os, re, sys
+
+          required = [
+              "index.html", "vercel.json", "site.webmanifest",
+              "robots.txt", "sitemap.xml", "favicon.ico",
+              "assets/favicon.svg", "assets/og-banner.png",
+              "SLIDE_COVERAGE.md", "README.md"
+          ]
+          missing_req = [r for r in required if not os.path.exists(r)]
+          if missing_req:
+              print("Missing required files:", missing_req)
+              sys.exit(1)
+
+          html_files = ["index.html"] + [f"pages/{f}" for f in sorted(os.listdir("pages")) if f.endswith(".html")]
+          broken = []
+          for rel in html_files:
+              base = os.path.dirname(rel)
+              txt = open(rel, encoding="utf-8").read()
+              if 'meta name="description"' not in txt:
+                  broken.append((rel, "Missing meta description"))
+              if 'property="og:title"' not in txt:
+                  broken.append((rel, "Missing og:title"))
+              for ref in re.findall(r'(?:src|href)="([^"]+)"', txt):
+                  if ref.startswith(("http", "#", "mailto:")):
+                      continue
+                  target = ref.lstrip("/") if ref.startswith("/") else os.path.normpath(os.path.join(base, ref))
+                  if not os.path.exists(target):
+                      broken.append((rel, ref))
+
+          if broken:
+              print("Broken HTML refs / SEO checks:", broken)
+              sys.exit(1)
+          print(f"All {len(html_files)} HTML pages, SEO meta tags, favicons & assets verified!")
+          EOF

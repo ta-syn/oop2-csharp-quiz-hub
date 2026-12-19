@@ -1,0 +1,391 @@
+/* ============================================================
+   OOP2 C# — Practice Labs, IDE Editor, Mock Exam & Revision
+   ============================================================ */
+
+/* MCQ Options */
+.mcq-options-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.mcq-option-btn {
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-default);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.94rem;
+  transition: all var(--transition-fast);
+}
+
+.mcq-option-btn:hover:not(:disabled) {
+  border-color: var(--accent-blue);
+  background: var(--bg-surface-3);
+}
+
+.mcq-option-btn.selected {
+  border-color: var(--accent-blue);
+  background: var(--accent-blue-soft);
+}
+
+.mcq-option-btn.correct {
+  border-color: var(--accent-emerald);
+  background: var(--accent-emerald-soft);
+}
+
+.mcq-option-btn.wrong {
+  border-color: var(--accent-rose);
+  background: var(--accent-rose-soft);
+}
+
+.mcq-option-letter {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--bg-surface-3);
+  border: 1px solid var(--border-default);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.82rem;
+  flex-shrink: 0;
+}
+
+.mcq-option-btn.selected .mcq-option-letter {
+  background: var(--accent-blue);
+  color: #fff;
+  border-color: var(--accent-blue);
+}
+
+.mcq-option-btn.correct .mcq-option-letter {
+  background: var(--accent-emerald);
+  color: #fff;
+  border-color: var(--accent-emerald);
+}
+
+.mcq-option-btn.wrong .mcq-option-letter {
+  background: var(--accent-rose);
+  color: #fff;
+  border-color: var(--accent-rose);
+}
+
+/* Split Lab Layout (Code Writing, Output Tracing, Error Tracing) */
+.lab-layout {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.exercise-sidebar {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  position: sticky;
+  top: calc(var(--topbar-height) + 20px);
+  max-height: calc(100vh - var(--topbar-height) - 40px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.exercise-item-btn {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: all var(--transition-fast);
+}
+
+.exercise-item-btn:hover {
+  background: var(--bg-surface-2);
+}
+
+.exercise-item-btn.active {
+  background: var(--accent-blue-soft);
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+.exercise-item-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.exercise-item-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* IDE Code Editor */
+.ide-shell {
+  background: var(--bg-code);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  color: #e2e8f0;
+}
+
+.ide-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--bg-code-header);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.ide-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ide-editor-body {
+  display: flex;
+  min-height: 290px;
+  max-height: 460px;
+  position: relative;
+}
+
+.ide-gutter {
+  width: 48px;
+  padding: 14px 10px 14px 6px;
+  background: #080c17;
+  color: #475569;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.65;
+  text-align: right;
+  user-select: none;
+  border-right: 1px solid rgba(148, 163, 184, 0.1);
+  overflow: hidden;
+}
+
+.ide-textarea {
+  flex: 1;
+  background: transparent;
+  color: #f1f5f9;
+  caret-color: #38bdf8;
+  border: none;
+  outline: none;
+  resize: vertical;
+  padding: 14px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.65;
+  tab-size: 4;
+  white-space: pre;
+  overflow: auto;
+  min-height: 290px;
+}
+
+.ide-console-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.ide-console-pane {
+  padding: 12px 16px;
+  background: #070b14;
+  min-height: 100px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+.ide-console-pane:first-child {
+  border-right: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.ide-pane-title {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+  margin-bottom: 6px;
+}
+
+/* Output Tracing Input */
+.trace-textarea {
+  width: 100%;
+  min-height: 120px;
+  background: var(--bg-code);
+  color: #34d399;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  outline: none;
+  resize: vertical;
+}
+
+.trace-textarea:focus {
+  border-color: var(--accent-cyan);
+}
+
+/* Error Tracing Clickable Code Lines */
+.clickable-code-line {
+  display: flex;
+  gap: 14px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  border: 1px solid transparent;
+}
+
+.clickable-code-line:hover {
+  background: rgba(59, 130, 246, 0.15);
+}
+
+.clickable-code-line.selected-bug {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: rgba(245, 158, 11, 0.55);
+}
+
+.clickable-code-line.actual-bug {
+  background: rgba(244, 63, 94, 0.25);
+  border-color: rgba(244, 63, 94, 0.7);
+}
+
+.clickable-code-line.correct-pick {
+  background: rgba(16, 185, 129, 0.24);
+  border-color: rgba(16, 185, 129, 0.7);
+}
+
+/* Mock Exam */
+.exam-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  margin-bottom: 20px;
+}
+
+.exam-timer {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-blue-soft);
+  color: var(--accent-blue);
+}
+
+.exam-timer.warning {
+  background: var(--accent-rose-soft);
+  color: var(--accent-rose);
+}
+
+.exam-layout {
+  display: grid;
+  grid-template-columns: 1fr 270px;
+  gap: 20px;
+  align-items: start;
+}
+
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.palette-btn {
+  height: 36px;
+  border-radius: 7px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-default);
+  color: var(--text-secondary);
+}
+
+.palette-btn.current {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 2px var(--accent-blue-soft);
+  color: var(--accent-blue);
+}
+
+.palette-btn.answered {
+  background: var(--accent-emerald-soft);
+  border-color: var(--accent-emerald);
+  color: var(--accent-emerald);
+}
+
+.palette-btn.flagged {
+  background: var(--accent-amber-soft);
+  border-color: var(--accent-amber);
+  color: var(--accent-amber);
+}
+
+/* Rapid Revision Flashcard */
+.flashcard-stage {
+  background: var(--gradient-hero);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  padding: 36px 32px;
+  min-height: 290px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+
+.flashcard-stage:hover {
+  transform: translateY(-2px);
+}
+
+.revision-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+@media (max-width: 980px) {
+  .lab-layout, .exam-layout {
+    grid-template-columns: 1fr;
+  }
+  .exercise-sidebar {
+    position: static;
+    max-height: 240px;
+  }
+  .ide-console-grid, .revision-grid {
+    grid-template-columns: 1fr;
+  }
+  .ide-console-pane:first-child {
+    border-right: none;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  }
+}

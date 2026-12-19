@@ -1,0 +1,19 @@
+# macOS / OS files
+.DS_Store
+Thumbs.db
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+
+# Vercel local cache
+.vercel/
+
+# Logs & temporary files
+*.log
+npm-debug.log*
+node_modules/
+
+# Optional: keep large lecture PPTX binaries out of GitHub if not needed
+*.pptx

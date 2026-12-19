@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCQ Practice (40 Questions) — OOP2 C# Quiz Prep Hub</title>
+  <meta name="description" content="Practice 40 verified bilingual C# MCQs across 6 modes (Mixed, Topic-wise, Slide-wise, Random, Incorrect Only, Bookmarks) with instant English & Bangla explanations." />
+  <meta name="keywords" content="OOP2 C# MCQ, C# Quiz Questions, WinForms MCQ, ADO.NET MCQ, Layered Architecture MCQ" />
+  <meta name="author" content="OOP2 C# Quiz Prep Hub" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0b1120" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="OOP2 C# Quiz Prep Hub" />
+  <meta property="og:title" content="MCQ Practice (40 Questions) — OOP2 C# Quiz Prep Hub" />
+  <meta property="og:description" content="Practice 40 verified bilingual C# MCQs across 6 modes (Mixed, Topic-wise, Slide-wise, Random, Incorrect Only, Bookmarks) with instant English & Bangla explanations." />
+  <meta property="og:image" content="../assets/og-banner.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MCQ Practice (40 Questions) — OOP2 C# Quiz Prep Hub" />
+  <meta name="twitter:description" content="Practice 40 verified bilingual C# MCQs across 6 modes (Mixed, Topic-wise, Slide-wise, Random, Incorrect Only, Bookmarks) with instant English & Bangla explanations." />
+  <meta name="twitter:image" content="../assets/og-banner.png" />
+
+  <!-- Favicon.io Standard Icon Pack -->
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="shortcut icon" href="../favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/practice.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+      <main class="page-content">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;" id="mcqStatsBar"></div>
+        </div>
+
+        <div class="filter-bar">
+          <button type="button" class="pill active" data-mcq-mode="mixed">Mixed</button>
+          <button type="button" class="pill" data-mcq-mode="random">Random</button>
+          <button type="button" class="pill" data-mcq-mode="incorrect">Incorrect Only</button>
+          <button type="button" class="pill" data-mcq-mode="revision">Bookmarked Revision</button>
+
+          <select id="mcqWeekFilter" class="select-input" aria-label="Filter by Lecture Week">
+            <option value="ALL">All Lecture Weeks</option>
+            <option value="Week 06">Week 06 (Abstraction, Nullable, var, dynamic)</option>
+            <option value="Week 10-11">Week 10-11 (WinForms, Controls, Events)</option>
+            <option value="Week 12">Week 12 (ADO.NET & CRUD)</option>
+            <option value="Week 13">Week 13 (Layered Architecture)</option>
+          </select>
+
+          <select id="mcqTopicFilter" class="select-input" aria-label="Filter by Topic">
+            <option value="ALL">All Topics</option>
+          </select>
+
+          <select id="mcqDiffFilter" class="select-input" aria-label="Filter by Difficulty">
+            <option value="ALL">All Difficulties</option>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+        </div>
+
+        <div id="mcqStage"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../data/lessons-data.js"></script>
+  <script src="../data/mcq-data.js"></script>
+  <script src="../data/code-writing-data.js"></script>
+  <script src="../data/output-tracing-data.js"></script>
+  <script src="../data/error-tracing-data.js"></script>
+  <script src="../js/progress.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/language.js"></script>
+  <script src="../js/highlighter.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/mcq.js"></script>
+</body>
+</html>

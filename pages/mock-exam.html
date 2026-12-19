@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timed Mixed Mock Exam — OOP2 C# Quiz Prep Hub</title>
+  <meta name="description" content="Take a realistic timed OOP2 C# mock exam combining MCQ, Output Tracing, Error Tracing, and Code Writing with a live question palette and Results Dashboard." />
+  <meta name="keywords" content="OOP2 C# Mock Exam, C# Quiz Simulator, Timed C# Test" />
+  <meta name="author" content="OOP2 C# Quiz Prep Hub" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0b1120" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="OOP2 C# Quiz Prep Hub" />
+  <meta property="og:title" content="Timed Mixed Mock Exam — OOP2 C# Quiz Prep Hub" />
+  <meta property="og:description" content="Take a realistic timed OOP2 C# mock exam combining MCQ, Output Tracing, Error Tracing, and Code Writing with a live question palette and Results Dashboard." />
+  <meta property="og:image" content="../assets/og-banner.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Timed Mixed Mock Exam — OOP2 C# Quiz Prep Hub" />
+  <meta name="twitter:description" content="Take a realistic timed OOP2 C# mock exam combining MCQ, Output Tracing, Error Tracing, and Code Writing with a live question palette and Results Dashboard." />
+  <meta name="twitter:image" content="../assets/og-banner.png" />
+
+  <!-- Favicon.io Standard Icon Pack -->
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="shortcut icon" href="../favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/learning.css" />
+  <link rel="stylesheet" href="../css/practice.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+      <main class="page-content">
+        <div id="mockExamRoot"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Submission Confirmation Modal -->
+  <div class="modal-backdrop" id="examSubmitModal" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width:450px;">
+      <div class="modal-header">
+        <strong>Submit Mixed Mock Exam?</strong>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeExamSubmitBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="examSubmitSummaryText" style="color:var(--text-secondary);font-size:0.92rem;">
+          Are you ready to stop the timer and grade your exam?
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="cancelExamSubmitBtn">Keep Working</button>
+        <button type="button" class="btn btn-primary" id="confirmExamSubmitBtn">Yes, Submit &amp; Grade</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../data/lessons-data.js"></script>
+  <script src="../data/mcq-data.js"></script>
+  <script src="../data/code-writing-data.js"></script>
+  <script src="../data/output-tracing-data.js"></script>
+  <script src="../data/error-tracing-data.js"></script>
+  <script src="../js/progress.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/language.js"></script>
+  <script src="../js/highlighter.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/mock-exam.js"></script>
+</body>
+</html>
